@@ -43,3 +43,7 @@ For each title the script asks for an outline, then for an article of at least 2
 - Each article costs between 5 and 9 paid `gpt-4o` calls.
 - The subject, the folder name and the Drive folder ID are hard-coded for one site.
 - The script needs the `openai` client pinned below 1.0.
+
+## Licence
+
+MIT, see `LICENSE`.
