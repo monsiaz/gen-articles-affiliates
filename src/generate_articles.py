@@ -6,8 +6,10 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaIoBaseUpload
 from google.oauth2 import service_account
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # Load OpenAI API key from file
-with open('/path/to/PBN_GEN_TEXT_AFF/keys.txt', 'r') as file:
+with open(os.path.join(REPO_ROOT, 'keys.txt'), 'r') as file:
     openai.api_key = file.readline().strip()
 
 # Configuration variables
@@ -220,7 +222,7 @@ def main():
     global_context = "Les articles doivent éviter de répéter les sujets suivants :"
     titles = generate_article_titles(subject, num_titles, temperature)
     SCOPES = ['https://www.googleapis.com/auth/drive.file']
-    SERVICE_ACCOUNT_FILE = '/path/to/PBN_GEN_TEXT_AFF/service-account.json'
+    SERVICE_ACCOUNT_FILE = os.path.join(REPO_ROOT, 'service_account.json')
 
     credentials = service_account.Credentials.from_service_account_file(
         SERVICE_ACCOUNT_FILE, scopes=SCOPES)
